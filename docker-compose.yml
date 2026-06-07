@@ -1,0 +1,13 @@
+services:
+  stl-manager:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      # Add your share mounts here, e.g.:
+      # - /mnt/share1:/mnt/share1:ro
+      # - /mnt/share2:/mnt/share2:ro
+    env_file:
+      - .env
+    restart: unless-stopped

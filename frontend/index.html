@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STL Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">STL Manager</span>
+      </div>
+      <nav id="main-nav">
+        <a href="#/gallery" class="nav-link" data-route="/gallery">
+          <i data-lucide="grid-2x2"></i>
+          <span>Galerie</span>
+        </a>
+        <a href="#/import" class="nav-link" data-route="/import">
+          <i data-lucide="folder-input"></i>
+          <span>Import</span>
+        </a>
+        <a href="#/stats" class="nav-link" data-route="/stats">
+          <i data-lucide="bar-chart-2"></i>
+          <span>Statistiken</span>
+        </a>
+        <a href="#/settings" class="nav-link" data-route="/settings">
+          <i data-lucide="settings"></i>
+          <span>Einstellungen</span>
+        </a>
+      </nav>
+      <div class="sidebar-collections" id="sidebar-collections">
+        <div class="sidebar-section-header">
+          <span class="stat-label">Sammlungen</span>
+          <button class="sidebar-add-btn" id="btn-new-collection" title="Neue Sammlung">
+            <i data-lucide="plus"></i>
+          </button>
+        </div>
+        <div id="collections-nav"></div>
+        <div id="new-collection-form" style="display:none;padding:4px 10px 8px">
+          <input type="text" id="new-collection-input" class="input" placeholder="Name…" style="width:100%;font-size:12px;padding:5px 8px">
+        </div>
+      </div>
+      <div class="sidebar-stats" id="sidebar-stats">
+        <div class="stat-item">
+          <span class="stat-label">DATEIEN</span>
+          <span class="stat-value" id="stat-files">—</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">GRÖSSE</span>
+          <span class="stat-value" id="stat-size">—</span>
+        </div>
+      </div>
+    </aside>
+    <main id="router-outlet"></main>
+  </div>
+
+  <div id="drop-overlay">
+    <div class="drop-message">
+      <i data-lucide="upload-cloud"></i>
+      <span>STL-Dateien ablegen</span>
+    </div>
+  </div>
+
+  <div id="upload-queue"></div>
+  <div id="toast-container"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
